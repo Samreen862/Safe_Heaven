@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen bg-[#230B1C] text-white antialiased;
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #E01A82 0%, #ff6bb5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-bg {
+  background: linear-gradient(135deg, #230B1C 0%, #2D1224 55%, #3D1A32 100%);
+}
+
+.ethics-bg {
+  background: linear-gradient(135deg, #1a0815 0%, #230B1C 50%, #2D1224 100%);
+}
+
+.nav-blur {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(35, 11, 28, 0.88);
+}
+
+.feature-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+.btn-primary,
+.btn-ghost,
+.pipe-card {
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover,
+.btn-ghost:hover,
+.pipe-card:hover {
+  transform: scale(1.02);
+}
+
+.pipe-card:hover .pipe-icon {
+  background: #E01A82;
+  box-shadow: 0 12px 30px rgba(224, 26, 130, 0.35);
+}
+
+.pipe-card:hover .pipe-icon svg {
+  color: white;
+}
+
+.live-dot {
+  animation: blink 1.6s infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.ring-chart {
+  background: conic-gradient(#22c55e 0deg 259deg, #f59e0b 259deg 317deg, #ef4444 317deg 360deg);
+  border-radius: 9999px;
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(224, 26, 130, 0.09) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(224, 26, 130, 0.025) 0px,
+    rgba(224, 26, 130, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.bar-safe {
+  width: 72%;
+  background: #22c55e;
+}
+
+.bar-mon {
+  width: 16%;
+  background: #f59e0b;
+}
+
+.bar-alert {
+  width: 12%;
+  background: #ef4444;
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pipe-connector {
+  position: absolute;
+  top: 28px;
+  left: calc(16.6667% + 8px);
+  right: calc(16.6667% + 8px);
+  height: 2px;
+  background: linear-gradient(90deg, rgba(224, 26, 130, 0.15), #E01A82, rgba(224, 26, 130, 0.15));
+  pointer-events: none;
+  z-index: 0;
+}
